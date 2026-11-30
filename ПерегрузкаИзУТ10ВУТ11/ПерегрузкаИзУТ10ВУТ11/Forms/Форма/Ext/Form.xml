@@ -543,12 +543,16 @@
 <LabelField name="ИнфоОПравилах" id="108">
 	<DataPath>ИнфоОПравилах</DataPath>
 	<TitleLocation>None</TitleLocation>
+	<AutoMaxWidth>false</AutoMaxWidth>
+	<HorizontalStretch>true</HorizontalStretch>
 	<ContextMenu name="ИнфоОПравилахКонтекстноеМеню" id="109"/>
 	<ExtendedTooltip name="ИнфоОПравилахРасширеннаяПодсказка" id="110"/>
 </LabelField>
 <LabelField name="СводкаОценки" id="371">
 	<DataPath>СводкаОценки</DataPath>
 	<TitleLocation>None</TitleLocation>
+	<AutoMaxWidth>false</AutoMaxWidth>
+	<HorizontalStretch>true</HorizontalStretch>
 	<ContextMenu name="СводкаОценкиКонтекстноеМеню" id="372"/>
 	<ExtendedTooltip name="СводкаОценкиРасширеннаяПодсказка" id="373"/>
 </LabelField>
@@ -936,6 +940,8 @@
 		<LabelField name="СтатусВыполнения" id="271">
 	<DataPath>СтатусВыполнения</DataPath>
 	<TitleLocation>None</TitleLocation>
+	<AutoMaxWidth>false</AutoMaxWidth>
+	<HorizontalStretch>true</HorizontalStretch>
 	<ContextMenu name="СтатусВыполненияКонтекстноеМеню" id="272"/>
 	<ExtendedTooltip name="СтатусВыполненияРасширеннаяПодсказка" id="273"/>
 </LabelField>
@@ -1357,6 +1363,8 @@
 		<LabelField name="СводкаСтатистики" id="336">
 	<DataPath>СводкаСтатистики</DataPath>
 	<TitleLocation>None</TitleLocation>
+	<AutoMaxWidth>false</AutoMaxWidth>
+	<HorizontalStretch>true</HorizontalStretch>
 	<ContextMenu name="СводкаСтатистикиКонтекстноеМеню" id="337"/>
 	<ExtendedTooltip name="СводкаСтатистикиРасширеннаяПодсказка" id="338"/>
 </LabelField>
