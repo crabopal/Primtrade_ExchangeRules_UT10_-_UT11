@@ -1,0 +1,2064 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data/composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Перегрузка данных из УТ 10.3 в УТ 11.5 (порционная, со статистикой)</v8:content>
+		</v8:item>
+	</Title>
+	<Width>125</Width>
+	<Height>42</Height>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаПроверитьПодключение" id="348">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПроверитьПодключениеКУТ10</CommandName>
+
+			<ExtendedTooltip name="ФормаПроверитьПодключениеРасширеннаяПодсказка" id="349"/>
+		</Button>
+<Button name="ФормаПрочитатьПравила" id="350">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПрочитатьПравилаИзУТ10</CommandName>
+
+			<ExtendedTooltip name="ФормаПрочитатьПравилаРасширеннаяПодсказка" id="351"/>
+		</Button>
+<Button name="ФормаСформироватьПлан" id="352">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.СформироватьПлан</CommandName>
+
+			<ExtendedTooltip name="ФормаСформироватьПланРасширеннаяПодсказка" id="353"/>
+		</Button>
+<Button name="ФормаСохранитьНастройки" id="354">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.СохранитьНастройки</CommandName>
+
+			<ExtendedTooltip name="ФормаСохранитьНастройкиРасширеннаяПодсказка" id="355"/>
+		</Button>
+<Button name="ФормаЗагрузитьНастройки" id="356">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ЗагрузитьНастройки</CommandName>
+
+			<ExtendedTooltip name="ФормаЗагрузитьНастройкиРасширеннаяПодсказка" id="357"/>
+		</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="СтраницыФормы" id="346">
+	<PagesRepresentation>TabsOnTop</PagesRepresentation>
+	<ExtendedTooltip name="СтраницыФормыРасширеннаяПодсказка" id="347"/>
+	<ChildItems>
+		<Page name="СтраницаПодключение" id="97">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Подключение и настройки</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаПодключениеРасширеннаяПодсказка" id="98"/>
+	<ChildItems>
+		<UsualGroup name="ГруппаПодключениеУТ10" id="37">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Подключение к УТ 10.3 (серверный COM) и пути на сервере</v8:content>
+		</v8:item>
+	</Title>
+	<Group>Vertical</Group>
+	<Representation>WeakSeparation</Representation>
+	<ShowTitle>true</ShowTitle>
+	<ExtendedTooltip name="ГруппаПодключениеУТ10РасширеннаяПодсказка" id="38"/>
+	<ChildItems>
+<UsualGroup name="ГруппаТипИВерсия" id="7">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаТипИВерсияРасширеннаяПодсказка" id="8"/>
+	<ChildItems>
+<InputField name="ТипБазыУТ10" id="1">
+	<DataPath>ТипБазыУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Тип базы УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<Width>16</Width>
+	<ListChoiceMode>true</ListChoiceMode>
+	<ContextMenu name="ТипБазыУТ10КонтекстноеМеню" id="2"/>
+	<ExtendedTooltip name="ТипБазыУТ10РасширеннаяПодсказка" id="3"/>
+	<Events>
+		<Event name="OnChange">ТипБазыУТ10ПриИзменении</Event>
+	</Events>
+</InputField>
+<InputField name="ВерсияПлатформыCOM" id="4">
+	<DataPath>ВерсияПлатформыCOM</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>COM-коннектор</v8:content>
+		</v8:item>
+	</Title>
+	<Width>10</Width>
+	<ListChoiceMode>true</ListChoiceMode>
+	<ContextMenu name="ВерсияПлатформыCOMКонтекстноеМеню" id="5"/>
+	<ExtendedTooltip name="ВерсияПлатформыCOMРасширеннаяПодсказка" id="6"/>
+</InputField>
+	</ChildItems>
+</UsualGroup>
+<UsualGroup name="ГруппаСервернаяИБ" id="15">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаСервернаяИБРасширеннаяПодсказка" id="16"/>
+	<ChildItems>
+<InputField name="СерверУТ10" id="9">
+	<DataPath>СерверУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Сервер 1С УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="СерверУТ10КонтекстноеМеню" id="10"/>
+	<ExtendedTooltip name="СерверУТ10РасширеннаяПодсказка" id="11"/>
+</InputField>
+<InputField name="ИмяБазыУТ10" id="12">
+	<DataPath>ИмяБазыУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Имя базы УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="ИмяБазыУТ10КонтекстноеМеню" id="13"/>
+	<ExtendedTooltip name="ИмяБазыУТ10РасширеннаяПодсказка" id="14"/>
+</InputField>
+	</ChildItems>
+</UsualGroup>
+<InputField name="КаталогБазыУТ10" id="17">
+	<DataPath>КаталогБазыУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Каталог файловой ИБ УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="КаталогБазыУТ10КонтекстноеМеню" id="18"/>
+	<ExtendedTooltip name="КаталогБазыУТ10РасширеннаяПодсказка" id="19"/>
+</InputField>
+<UsualGroup name="ГруппаАвторизацияУТ10" id="29">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаАвторизацияУТ10РасширеннаяПодсказка" id="30"/>
+	<ChildItems>
+<CheckBoxField name="АутентификацияWindowsУТ10" id="20">
+	<DataPath>АутентификацияWindowsУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Аутентификация Windows</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="АутентификацияWindowsУТ10КонтекстноеМеню" id="21"/>
+	<ExtendedTooltip name="АутентификацияWindowsУТ10РасширеннаяПодсказка" id="22"/>
+	<Events>
+		<Event name="OnChange">АутентификацияWindowsУТ10ПриИзменении</Event>
+	</Events>
+</CheckBoxField>
+<InputField name="ПользовательУТ10" id="23">
+	<DataPath>ПользовательУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Пользователь УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="ПользовательУТ10КонтекстноеМеню" id="24"/>
+	<ExtendedTooltip name="ПользовательУТ10РасширеннаяПодсказка" id="25"/>
+</InputField>
+<InputField name="ПарольУТ10" id="26">
+	<DataPath>ПарольУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Пароль</v8:content>
+		</v8:item>
+	</Title>
+	<PasswordMode>true</PasswordMode>
+	<ContextMenu name="ПарольУТ10КонтекстноеМеню" id="27"/>
+	<ExtendedTooltip name="ПарольУТ10РасширеннаяПодсказка" id="28"/>
+</InputField>
+	</ChildItems>
+</UsualGroup>
+<InputField name="ПутьКФайлуПравил" id="31">
+	<DataPath>ПутьКФайлуПравил</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Путь к файлу правил XML (на сервере)</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="ПутьКФайлуПравилКонтекстноеМеню" id="32"/>
+	<ExtendedTooltip name="ПутьКФайлуПравилРасширеннаяПодсказка" id="33"/>
+</InputField>
+<InputField name="РабочийКаталог" id="34">
+	<DataPath>РабочийКаталог</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Рабочий каталог для порций и логов (на сервере)</v8:content>
+		</v8:item>
+	</Title>
+	<ContextMenu name="РабочийКаталогКонтекстноеМеню" id="35"/>
+	<ExtendedTooltip name="РабочийКаталогРасширеннаяПодсказка" id="36"/>
+</InputField>
+	</ChildItems>
+</UsualGroup>
+		<UsualGroup name="ГруппаПроизводительность" id="92">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Настройки оптимизации и порционной загрузки</v8:content>
+		</v8:item>
+	</Title>
+	<Group>AlwaysHorizontal</Group>
+	<Representation>WeakSeparation</Representation>
+	<ShowTitle>true</ShowTitle>
+	<ExtendedTooltip name="ГруппаПроизводительностьРасширеннаяПодсказка" id="93"/>
+	<ChildItems>
+<UsualGroup name="ГруппаНастройкиЗагрузкиУТ11" id="65">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Параметры загрузки в УТ 11.5</v8:content>
+		</v8:item>
+	</Title>
+	<Group>Vertical</Group>
+	<Representation>None</Representation>
+	<ShowTitle>true</ShowTitle>
+	<ExtendedTooltip name="ГруппаНастройкиЗагрузкиУТ11РасширеннаяПодсказка" id="66"/>
+	<ChildItems>
+<InputField name="РежимВыполнения" id="39">
+	<DataPath>РежимВыполнения</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Режим выполнения</v8:content>
+		</v8:item>
+	</Title>
+	<Width>22</Width>
+	<ListChoiceMode>true</ListChoiceMode>
+	<ContextMenu name="РежимВыполненияКонтекстноеМеню" id="40"/>
+	<ExtendedTooltip name="РежимВыполненияРасширеннаяПодсказка" id="41"/>
+</InputField>
+<UsualGroup name="ГруппаТранзакции" id="48">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаТранзакцииРасширеннаяПодсказка" id="49"/>
+	<ChildItems>
+<CheckBoxField name="ИспользоватьТранзакции" id="42">
+	<DataPath>ИспользоватьТранзакции</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Использовать транзакции</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ИспользоватьТранзакцииКонтекстноеМеню" id="43"/>
+	<ExtendedTooltip name="ИспользоватьТранзакцииРасширеннаяПодсказка" id="44"/>
+</CheckBoxField>
+<InputField name="КоличествоОбъектовНаТранзакцию" id="45">
+	<DataPath>КоличествоОбъектовНаТранзакцию</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Объектов в транзакции</v8:content>
+		</v8:item>
+	</Title>
+	<Width>8</Width>
+	<ContextMenu name="КоличествоОбъектовНаТранзакциюКонтекстноеМеню" id="46"/>
+	<ExtendedTooltip name="КоличествоОбъектовНаТранзакциюРасширеннаяПодсказка" id="47"/>
+</InputField>
+	</ChildItems>
+</UsualGroup>
+<CheckBoxField name="ЗагружатьДанныеВРежимеОбмена" id="50">
+	<DataPath>ЗагружатьДанныеВРежимеОбмена</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Загружать данные в режиме обмена (ОбменДанными.Загрузка = Истина)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ЗагружатьДанныеВРежимеОбменаКонтекстноеМеню" id="51"/>
+	<ExtendedTooltip name="ЗагружатьДанныеВРежимеОбменаРасширеннаяПодсказка" id="52"/>
+</CheckBoxField>
+<CheckBoxField name="ОптимизированнаяЗаписьОбъектов" id="53">
+	<DataPath>ОптимизированнаяЗаписьОбъектов</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Оптимизированная запись объектов</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ОптимизированнаяЗаписьОбъектовКонтекстноеМеню" id="54"/>
+	<ExtendedTooltip name="ОптимизированнаяЗаписьОбъектовРасширеннаяПодсказка" id="55"/>
+</CheckBoxField>
+<CheckBoxField name="ЗаписыватьТолькоИзмененные" id="56">
+	<DataPath>ЗаписыватьТолькоИзмененные</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Записывать в ИБ только измененные объекты</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ЗаписыватьТолькоИзмененныеКонтекстноеМеню" id="57"/>
+	<ExtendedTooltip name="ЗаписыватьТолькоИзмененныеРасширеннаяПодсказка" id="58"/>
+</CheckBoxField>
+<CheckBoxField name="ЗаписыватьРегистрыНаборамиЗаписей" id="59">
+	<DataPath>ЗаписыватьРегистрыНаборамиЗаписей</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Записывать регистры сведений наборами записей</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ЗаписыватьРегистрыНаборамиЗаписейКонтекстноеМеню" id="60"/>
+	<ExtendedTooltip name="ЗаписыватьРегистрыНаборамиЗаписейРасширеннаяПодсказка" id="61"/>
+</CheckBoxField>
+<CheckBoxField name="ОбъектыПоСсылкеБезПометкиУдаления" id="62">
+	<DataPath>ОбъектыПоСсылкеБезПометкиУдаления</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Объекты по ссылке загружать без пометки удаления</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ОбъектыПоСсылкеБезПометкиУдаленияКонтекстноеМеню" id="63"/>
+	<ExtendedTooltip name="ОбъектыПоСсылкеБезПометкиУдаленияРасширеннаяПодсказка" id="64"/>
+</CheckBoxField>
+	</ChildItems>
+</UsualGroup>
+<UsualGroup name="ГруппаНастройкиВыгрузкиИПорций" id="90">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Параметры выгрузки УТ 10.3 и порций</v8:content>
+		</v8:item>
+	</Title>
+	<Group>Vertical</Group>
+	<Representation>None</Representation>
+	<ShowTitle>true</ShowTitle>
+	<ExtendedTooltip name="ГруппаНастройкиВыгрузкиИПорцийРасширеннаяПодсказка" id="91"/>
+	<ChildItems>
+<Button name="КнопкаПрименитьРекомендуемые" id="67">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ПрименитьРекомендуемыеНастройки</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить рекомендуемые настройки ускорения</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаПрименитьРекомендуемыеРасширеннаяПодсказка" id="68"/>
+		</Button>
+<CheckBoxField name="ОптимизированныйФорматОбмена" id="69">
+	<DataPath>ОптимизированныйФорматОбмена</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Оптимизированный формат обмена XML (УТ 10.3)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ОптимизированныйФорматОбменаКонтекстноеМеню" id="70"/>
+	<ExtendedTooltip name="ОптимизированныйФорматОбменаРасширеннаяПодсказка" id="71"/>
+</CheckBoxField>
+<CheckBoxField name="ВыгружатьТолькоРазрешенные" id="72">
+	<DataPath>ВыгружатьТолькоРазрешенные</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Выгружать только разрешенные (RLS)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ВыгружатьТолькоРазрешенныеКонтекстноеМеню" id="73"/>
+	<ExtendedTooltip name="ВыгружатьТолькоРазрешенныеРасширеннаяПодсказка" id="74"/>
+</CheckBoxField>
+<CheckBoxField name="ОтложитьПослеЗагрузкиДанных" id="75">
+	<DataPath>ОтложитьПослеЗагрузкиДанных</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Отложить ПослеЗагрузкиДанных до конца всех порций</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ОтложитьПослеЗагрузкиДанныхКонтекстноеМеню" id="76"/>
+	<ExtendedTooltip name="ОтложитьПослеЗагрузкиДанныхРасширеннаяПодсказка" id="77"/>
+</CheckBoxField>
+<CheckBoxField name="УдалятьВременныеXMLПослеЗагрузки" id="78">
+	<DataPath>УдалятьВременныеXMLПослеЗагрузки</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Удалять временные XML-файлы порций после загрузки</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="УдалятьВременныеXMLПослеЗагрузкиКонтекстноеМеню" id="79"/>
+	<ExtendedTooltip name="УдалятьВременныеXMLПослеЗагрузкиРасширеннаяПодсказка" id="80"/>
+</CheckBoxField>
+<CheckBoxField name="ОстанавливатьсяПриОшибке" id="81">
+	<DataPath>ОстанавливатьсяПриОшибке</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Останавливаться при критической ошибке шага</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ОстанавливатьсяПриОшибкеКонтекстноеМеню" id="82"/>
+	<ExtendedTooltip name="ОстанавливатьсяПриОшибкеРасширеннаяПодсказка" id="83"/>
+</CheckBoxField>
+<CheckBoxField name="ГруппироватьСправочникиПоРазделам" id="84">
+	<DataPath>ГруппироватьСправочникиПоРазделам</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Группировать справочники по разделам ПВД в плане</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ГруппироватьСправочникиПоРазделамКонтекстноеМеню" id="85"/>
+	<ExtendedTooltip name="ГруппироватьСправочникиПоРазделамРасширеннаяПодсказка" id="86"/>
+</CheckBoxField>
+<CheckBoxField name="РазделятьДокументыПоВидам" id="87">
+	<DataPath>РазделятьДокументыПоВидам</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Разделять документы в плане по каждому виду ПВД</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="РазделятьДокументыПоВидамКонтекстноеМеню" id="88"/>
+	<ExtendedTooltip name="РазделятьДокументыПоВидамРасширеннаяПодсказка" id="89"/>
+</CheckBoxField>
+	</ChildItems>
+</UsualGroup>
+	</ChildItems>
+</UsualGroup>
+		<InputField name="РезультатПроверкиПодключения" id="94">
+	<DataPath>РезультатПроверкиПодключения</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Результат диагностики подключения</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Height>7</Height>
+	<MultiLine>true</MultiLine>
+	<AutoMaxHeight>false</AutoMaxHeight>
+	<ContextMenu name="РезультатПроверкиПодключенияКонтекстноеМеню" id="95"/>
+	<ExtendedTooltip name="РезультатПроверкиПодключенияРасширеннаяПодсказка" id="96"/>
+</InputField>
+	</ChildItems>
+</Page>
+		<Page name="СтраницаФильтры" id="190">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Фильтры и правила выгрузки</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаФильтрыРасширеннаяПодсказка" id="191"/>
+	<ChildItems>
+		<UsualGroup name="ГруппаПериодФильтров" id="111">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаПериодФильтровРасширеннаяПодсказка" id="112"/>
+	<ChildItems>
+<InputField name="ДатаНачала" id="99">
+	<DataPath>ДатаНачала</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Дата начала</v8:content>
+		</v8:item>
+	</Title>
+	<Width>12</Width>
+	<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="100"/>
+	<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="101"/>
+</InputField>
+<InputField name="ДатаОкончания" id="102">
+	<DataPath>ДатаОкончания</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Дата окончания</v8:content>
+		</v8:item>
+	</Title>
+	<Width>12</Width>
+	<ContextMenu name="ДатаОкончанияКонтекстноеМеню" id="103"/>
+	<ExtendedTooltip name="ДатаОкончанияРасширеннаяПодсказка" id="104"/>
+</InputField>
+<InputField name="РежимРазбиенияДокументов" id="105">
+	<DataPath>РежимРазбиенияДокументов</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Разбиение документов</v8:content>
+		</v8:item>
+	</Title>
+	<Width>16</Width>
+	<ListChoiceMode>true</ListChoiceMode>
+	<ContextMenu name="РежимРазбиенияДокументовКонтекстноеМеню" id="106"/>
+	<ExtendedTooltip name="РежимРазбиенияДокументовРасширеннаяПодсказка" id="107"/>
+</InputField>
+<LabelField name="ИнфоОПравилах" id="108">
+	<DataPath>ИнфоОПравилах</DataPath>
+	<TitleLocation>None</TitleLocation>
+	<ContextMenu name="ИнфоОПравилахКонтекстноеМеню" id="109"/>
+	<ExtendedTooltip name="ИнфоОПравилахРасширеннаяПодсказка" id="110"/>
+</LabelField>
+	</ChildItems>
+</UsualGroup>
+		<Table name="ДеревоПВД" id="145">
+	<Representation>Tree</Representation>
+	<InitialTreeView>ExpandTopLevel</InitialTreeView>
+	<ChangeRowSet>false</ChangeRowSet>
+	<ChangeRowOrder>false</ChangeRowOrder>
+	<HeightInTableRows>13</HeightInTableRows>
+	<DataPath>ДеревоПВД</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Правила выгрузки данных из УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Top</TitleLocation>
+	<ContextMenu name="ДеревоПВДКонтекстноеМеню" id="146"/>
+	<AutoCommandBar name="ДеревоПВДКоманднаяПанель" id="147">
+		<Autofill>false</Autofill>
+		<ChildItems>
+<Button name="ПВДОпределитьВсе" id="131">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДОпределитьВсе</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДОпределитьВсеРасширеннаяПодсказка" id="132"/>
+		</Button>
+<Button name="ПВДСнятьВсе" id="133">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДСнятьВсе</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять все</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДСнятьВсеРасширеннаяПодсказка" id="134"/>
+		</Button>
+<Button name="ПВДТолькоСправочники" id="135">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДТолькоСправочники</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только справочники</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДТолькоСправочникиРасширеннаяПодсказка" id="136"/>
+		</Button>
+<Button name="ПВДТолькоДокументы" id="137">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДТолькоДокументы</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только документы</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДТолькоДокументыРасширеннаяПодсказка" id="138"/>
+		</Button>
+<Button name="ПВДТолькоОстатки" id="139">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДТолькоОстатки</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только остатки</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДТолькоОстаткиРасширеннаяПодсказка" id="140"/>
+		</Button>
+<Button name="ПВДРазвернутьВсе" id="141">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДРазвернутьВсе</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Развернуть</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДРазвернутьВсеРасширеннаяПодсказка" id="142"/>
+		</Button>
+<Button name="ПВДСвернутьВсе" id="143">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ПВДСвернутьВсе</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Свернуть</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ПВДСвернутьВсеРасширеннаяПодсказка" id="144"/>
+		</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ExtendedTooltip name="ДеревоПВДРасширеннаяПодсказка" id="148"/>
+	<SearchStringAddition name="ДеревоПВДСтрокаПоиска" id="149">
+		<AdditionSource><Item>ДеревоПВД</Item><Type>SearchStringRepresentation</Type></AdditionSource>
+		<ContextMenu name="ДеревоПВДСтрокаПоискаКонтекстноеМеню" id="150"/>
+		<ExtendedTooltip name="ДеревоПВДСтрокаПоискаРасширеннаяПодсказка" id="151"/>
+	</SearchStringAddition>
+	<ViewStatusAddition name="ДеревоПВДСостояниеПросмотра" id="152">
+		<AdditionSource><Item>ДеревоПВД</Item><Type>ViewStatusRepresentation</Type></AdditionSource>
+		<ContextMenu name="ДеревоПВДСостояниеПросмотраКонтекстноеМеню" id="153"/>
+		<ExtendedTooltip name="ДеревоПВДСостояниеПросмотраРасширеннаяПодсказка" id="154"/>
+	</ViewStatusAddition>
+	<SearchControlAddition name="ДеревоПВДУправлениеПоиском" id="155">
+		<AdditionSource><Item>ДеревоПВД</Item><Type>SearchControl</Type></AdditionSource>
+		<ContextMenu name="ДеревоПВДУправлениеПоискомКонтекстноеМеню" id="156"/>
+		<ExtendedTooltip name="ДеревоПВДУправлениеПоискомРасширеннаяПодсказка" id="157"/>
+	</SearchControlAddition>
+	<ChildItems>
+<CheckBoxField name="ДеревоПВДВключить" id="113">
+	<DataPath>ДеревоПВД.Включить</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Вкл</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>None</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ДеревоПВДВключитьКонтекстноеМеню" id="114"/>
+	<ExtendedTooltip name="ДеревоПВДВключитьРасширеннаяПодсказка" id="115"/>
+	<Events>
+		<Event name="OnChange">ДеревоПВДВключитьПриИзменении</Event>
+	</Events>
+</CheckBoxField>
+<InputField name="ДеревоПВДНаименование" id="116">
+	<DataPath>ДеревоПВД.Наименование</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Правило выгрузки данных (ПВД)</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>38</Width>
+	<ContextMenu name="ДеревоПВДНаименованиеКонтекстноеМеню" id="117"/>
+	<ExtendedTooltip name="ДеревоПВДНаименованиеРасширеннаяПодсказка" id="118"/>
+</InputField>
+<InputField name="ДеревоПВДИмя" id="119">
+	<DataPath>ДеревоПВД.Имя</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Код ПВД</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>22</Width>
+	<ContextMenu name="ДеревоПВДИмяКонтекстноеМеню" id="120"/>
+	<ExtendedTooltip name="ДеревоПВДИмяРасширеннаяПодсказка" id="121"/>
+</InputField>
+<InputField name="ДеревоПВДОбъектВыборки" id="122">
+	<DataPath>ДеревоПВД.ОбъектВыборки</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Объект выборки УТ 10.3</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>28</Width>
+	<ContextMenu name="ДеревоПВДОбъектВыборкиКонтекстноеМеню" id="123"/>
+	<ExtendedTooltip name="ДеревоПВДОбъектВыборкиРасширеннаяПодсказка" id="124"/>
+</InputField>
+<InputField name="ДеревоПВДСпособОтбораДанных" id="125">
+	<DataPath>ДеревоПВД.СпособОтбораДанных</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Способ отбора</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>16</Width>
+	<ContextMenu name="ДеревоПВДСпособОтбораДанныхКонтекстноеМеню" id="126"/>
+	<ExtendedTooltip name="ДеревоПВДСпособОтбораДанныхРасширеннаяПодсказка" id="127"/>
+</InputField>
+<InputField name="ДеревоПВДПравилоКонвертации" id="128">
+	<DataPath>ДеревоПВД.ПравилоКонвертации</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>ПКО</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>20</Width>
+	<ContextMenu name="ДеревоПВДПравилоКонвертацииКонтекстноеМеню" id="129"/>
+	<ExtendedTooltip name="ДеревоПВДПравилоКонвертацииРасширеннаяПодсказка" id="130"/>
+</InputField>
+	</ChildItems>
+</Table>
+		<Table name="ТаблицаПараметров" id="177">
+	<ChangeRowSet>false</ChangeRowSet>
+	<ChangeRowOrder>false</ChangeRowOrder>
+	<HeightInTableRows>7</HeightInTableRows>
+	<DataPath>ТаблицаПараметров</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Параметры выгрузки (как в типовой УОД УТ 10.3)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Top</TitleLocation>
+	<ContextMenu name="ТаблицаПараметровКонтекстноеМеню" id="178"/>
+	<AutoCommandBar name="ТаблицаПараметровКоманднаяПанель" id="179">
+		<Autofill>false</Autofill>
+		<ChildItems>
+<Button name="КнопкаИзменитьПараметр" id="173">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ИзменитьЗначениеПараметра</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить значение</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаИзменитьПараметрРасширеннаяПодсказка" id="174"/>
+		</Button>
+<Button name="КнопкаОчиститьПараметр" id="175">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ОчиститьЗначениеПараметра</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить значение</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОчиститьПараметрРасширеннаяПодсказка" id="176"/>
+		</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ExtendedTooltip name="ТаблицаПараметровРасширеннаяПодсказка" id="180"/>
+	<SearchStringAddition name="ТаблицаПараметровСтрокаПоиска" id="181">
+		<AdditionSource><Item>ТаблицаПараметров</Item><Type>SearchStringRepresentation</Type></AdditionSource>
+		<ContextMenu name="ТаблицаПараметровСтрокаПоискаКонтекстноеМеню" id="182"/>
+		<ExtendedTooltip name="ТаблицаПараметровСтрокаПоискаРасширеннаяПодсказка" id="183"/>
+	</SearchStringAddition>
+	<ViewStatusAddition name="ТаблицаПараметровСостояниеПросмотра" id="184">
+		<AdditionSource><Item>ТаблицаПараметров</Item><Type>ViewStatusRepresentation</Type></AdditionSource>
+		<ContextMenu name="ТаблицаПараметровСостояниеПросмотраКонтекстноеМеню" id="185"/>
+		<ExtendedTooltip name="ТаблицаПараметровСостояниеПросмотраРасширеннаяПодсказка" id="186"/>
+	</ViewStatusAddition>
+	<SearchControlAddition name="ТаблицаПараметровУправлениеПоиском" id="187">
+		<AdditionSource><Item>ТаблицаПараметров</Item><Type>SearchControl</Type></AdditionSource>
+		<ContextMenu name="ТаблицаПараметровУправлениеПоискомКонтекстноеМеню" id="188"/>
+		<ExtendedTooltip name="ТаблицаПараметровУправлениеПоискомРасширеннаяПодсказка" id="189"/>
+	</SearchControlAddition>
+	<Events>
+		<Event name="Selection">ТаблицаПараметровВыбор</Event>
+	</Events>
+	<ChildItems>
+<InputField name="ТаблицаПараметровНаименование" id="158">
+	<DataPath>ТаблицаПараметров.Наименование</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Параметр</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>36</Width>
+	<ContextMenu name="ТаблицаПараметровНаименованиеКонтекстноеМеню" id="159"/>
+	<ExtendedTooltip name="ТаблицаПараметровНаименованиеРасширеннаяПодсказка" id="160"/>
+</InputField>
+<InputField name="ТаблицаПараметровИмя" id="161">
+	<DataPath>ТаблицаПараметров.Имя</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Имя параметра</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>24</Width>
+	<ContextMenu name="ТаблицаПараметровИмяКонтекстноеМеню" id="162"/>
+	<ExtendedTooltip name="ТаблицаПараметровИмяРасширеннаяПодсказка" id="163"/>
+</InputField>
+<InputField name="ТаблицаПараметровТипЗначения" id="164">
+	<DataPath>ТаблицаПараметров.ТипЗначения</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Тип (УТ 10.3)</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>24</Width>
+	<ContextMenu name="ТаблицаПараметровТипЗначенияКонтекстноеМеню" id="165"/>
+	<ExtendedTooltip name="ТаблицаПараметровТипЗначенияРасширеннаяПодсказка" id="166"/>
+</InputField>
+<InputField name="ТаблицаПараметровЗначениеПредставление" id="167">
+	<DataPath>ТаблицаПараметров.ЗначениеПредставление</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Значение</v8:content>
+		</v8:item>
+	</Title>
+	<Width>30</Width>
+	<ChoiceButton>true</ChoiceButton>
+	<ContextMenu name="ТаблицаПараметровЗначениеПредставлениеКонтекстноеМеню" id="168"/>
+	<ExtendedTooltip name="ТаблицаПараметровЗначениеПредставлениеРасширеннаяПодсказка" id="169"/>
+	<Events>
+		<Event name="StartChoice">ТаблицаПараметровЗначениеНачалоВыбора</Event>
+	</Events>
+</InputField>
+<CheckBoxField name="ТаблицаПараметровПередаватьПриВыгрузке" id="170">
+	<DataPath>ТаблицаПараметров.ПередаватьПриВыгрузке</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>В файл</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<TitleLocation>None</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ТаблицаПараметровПередаватьПриВыгрузкеКонтекстноеМеню" id="171"/>
+	<ExtendedTooltip name="ТаблицаПараметровПередаватьПриВыгрузкеРасширеннаяПодсказка" id="172"/>
+</CheckBoxField>
+	</ChildItems>
+</Table>
+	</ChildItems>
+</Page>
+		<Page name="СтраницаПлан" id="269">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>План порций и выполнение</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаПланРасширеннаяПодсказка" id="270"/>
+	<ChildItems>
+		<LabelField name="СтатусВыполнения" id="271">
+	<DataPath>СтатусВыполнения</DataPath>
+	<TitleLocation>None</TitleLocation>
+	<ContextMenu name="СтатусВыполненияКонтекстноеМеню" id="272"/>
+	<ExtendedTooltip name="СтатусВыполненияРасширеннаяПодсказка" id="273"/>
+</LabelField>
+		<Table name="ПланПорций" id="256">
+	<ChangeRowSet>false</ChangeRowSet>
+	<ChangeRowOrder>false</ChangeRowOrder>
+	<HeightInTableRows>18</HeightInTableRows>
+	<DataPath>ПланПорций</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>План порционной перегрузки</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Top</TitleLocation>
+	<ContextMenu name="ПланПорцийКонтекстноеМеню" id="257"/>
+	<AutoCommandBar name="ПланПорцийКоманднаяПанель" id="258">
+		<Autofill>false</Autofill>
+		<ChildItems>
+<Button name="КнопкаЗапуститьПерегрузку" id="240">
+			<Type>CommandBarButton</Type>
+			<DefaultButton>true</DefaultButton>
+			<CommandName>Form.Command.ЗапуститьПерегрузку</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запустить перегрузку</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаЗапуститьПерегрузкуРасширеннаяПодсказка" id="241"/>
+		</Button>
+<Button name="КнопкаОстановитьПерегрузку" id="242">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ОстановитьПерегрузку</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Остановить</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОстановитьПерегрузкуРасширеннаяПодсказка" id="243"/>
+		</Button>
+<Button name="КнопкаВыполнитьТекущийШаг" id="244">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ВыполнитьТекущийШаг</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить текущую строку</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаВыполнитьТекущийШагРасширеннаяПодсказка" id="245"/>
+		</Button>
+<Button name="КнопкаПовторитьОшибочные" id="246">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.СброситьОшибочныеШаги</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Повторить ошибочные</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаПовторитьОшибочныеРасширеннаяПодсказка" id="247"/>
+		</Button>
+<Button name="КнопкаСброситьСтатусы" id="248">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.СброситьВсеСтатусыПлана</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбросить статусы</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаСброситьСтатусыРасширеннаяПодсказка" id="249"/>
+		</Button>
+<Button name="КнопкаПостобработка" id="250">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ВыполнитьФинальнуюПостобработкуКоманда</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Финальная постобработка</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаПостобработкаРасширеннаяПодсказка" id="251"/>
+		</Button>
+<Button name="КнопкаЗагрузитьЧекпоинт" id="252">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ЗагрузитьЧекпоинт</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить чекпоинт</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаЗагрузитьЧекпоинтРасширеннаяПодсказка" id="253"/>
+		</Button>
+<Button name="КнопкаСохранитьЧекпоинт" id="254">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.СохранитьЧекпоинт</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить чекпоинт</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаСохранитьЧекпоинтРасширеннаяПодсказка" id="255"/>
+		</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ExtendedTooltip name="ПланПорцийРасширеннаяПодсказка" id="259"/>
+	<SearchStringAddition name="ПланПорцийСтрокаПоиска" id="260">
+		<AdditionSource><Item>ПланПорций</Item><Type>SearchStringRepresentation</Type></AdditionSource>
+		<ContextMenu name="ПланПорцийСтрокаПоискаКонтекстноеМеню" id="261"/>
+		<ExtendedTooltip name="ПланПорцийСтрокаПоискаРасширеннаяПодсказка" id="262"/>
+	</SearchStringAddition>
+	<ViewStatusAddition name="ПланПорцийСостояниеПросмотра" id="263">
+		<AdditionSource><Item>ПланПорций</Item><Type>ViewStatusRepresentation</Type></AdditionSource>
+		<ContextMenu name="ПланПорцийСостояниеПросмотраКонтекстноеМеню" id="264"/>
+		<ExtendedTooltip name="ПланПорцийСостояниеПросмотраРасширеннаяПодсказка" id="265"/>
+	</ViewStatusAddition>
+	<SearchControlAddition name="ПланПорцийУправлениеПоиском" id="266">
+		<AdditionSource><Item>ПланПорций</Item><Type>SearchControl</Type></AdditionSource>
+		<ContextMenu name="ПланПорцийУправлениеПоискомКонтекстноеМеню" id="267"/>
+		<ExtendedTooltip name="ПланПорцийУправлениеПоискомРасширеннаяПодсказка" id="268"/>
+	</SearchControlAddition>
+	<ChildItems>
+<CheckBoxField name="ПланПорцийВключен" id="192">
+	<DataPath>ПланПорций.Включен</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Вкл</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>None</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ПланПорцийВключенКонтекстноеМеню" id="193"/>
+	<ExtendedTooltip name="ПланПорцийВключенРасширеннаяПодсказка" id="194"/>
+</CheckBoxField>
+<InputField name="ПланПорцийНомерШага" id="195">
+	<DataPath>ПланПорций.НомерШага</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>№</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>4</Width>
+	<ContextMenu name="ПланПорцийНомерШагаКонтекстноеМеню" id="196"/>
+	<ExtendedTooltip name="ПланПорцийНомерШагаРасширеннаяПодсказка" id="197"/>
+</InputField>
+<InputField name="ПланПорцийЭтап" id="198">
+	<DataPath>ПланПорций.Этап</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Этап</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>12</Width>
+	<ContextMenu name="ПланПорцийЭтапКонтекстноеМеню" id="199"/>
+	<ExtendedTooltip name="ПланПорцийЭтапРасширеннаяПодсказка" id="200"/>
+</InputField>
+<InputField name="ПланПорцийОписание" id="201">
+	<DataPath>ПланПорций.Описание</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Порция / Шаг</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>32</Width>
+	<ContextMenu name="ПланПорцийОписаниеКонтекстноеМеню" id="202"/>
+	<ExtendedTooltip name="ПланПорцийОписаниеРасширеннаяПодсказка" id="203"/>
+</InputField>
+<InputField name="ПланПорцийДатаНачала" id="204">
+	<DataPath>ПланПорций.ДатаНачала</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>С</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>10</Width>
+	<ContextMenu name="ПланПорцийДатаНачалаКонтекстноеМеню" id="205"/>
+	<ExtendedTooltip name="ПланПорцийДатаНачалаРасширеннаяПодсказка" id="206"/>
+</InputField>
+<InputField name="ПланПорцийДатаОкончания" id="207">
+	<DataPath>ПланПорций.ДатаОкончания</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>По</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>10</Width>
+	<ContextMenu name="ПланПорцийДатаОкончанияКонтекстноеМеню" id="208"/>
+	<ExtendedTooltip name="ПланПорцийДатаОкончанияРасширеннаяПодсказка" id="209"/>
+</InputField>
+<InputField name="ПланПорцийСтатус" id="210">
+	<DataPath>ПланПорций.Статус</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Статус</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>13</Width>
+	<ContextMenu name="ПланПорцийСтатусКонтекстноеМеню" id="211"/>
+	<ExtendedTooltip name="ПланПорцийСтатусРасширеннаяПодсказка" id="212"/>
+</InputField>
+<InputField name="ПланПорцийВыгруженоУТ10" id="213">
+	<DataPath>ПланПорций.ВыгруженоУТ10</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>УТ10 шт</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийВыгруженоУТ10КонтекстноеМеню" id="214"/>
+	<ExtendedTooltip name="ПланПорцийВыгруженоУТ10РасширеннаяПодсказка" id="215"/>
+</InputField>
+<InputField name="ПланПорцийЗагруженоУТ11" id="216">
+	<DataPath>ПланПорций.ЗагруженоУТ11</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>УТ11 шт</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийЗагруженоУТ11КонтекстноеМеню" id="217"/>
+	<ExtendedTooltip name="ПланПорцийЗагруженоУТ11РасширеннаяПодсказка" id="218"/>
+</InputField>
+<InputField name="ПланПорцийЗаписаноУТ11" id="219">
+	<DataPath>ПланПорций.ЗаписаноУТ11</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Запис.</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийЗаписаноУТ11КонтекстноеМеню" id="220"/>
+	<ExtendedTooltip name="ПланПорцийЗаписаноУТ11РасширеннаяПодсказка" id="221"/>
+</InputField>
+<InputField name="ПланПорцийОшибок" id="222">
+	<DataPath>ПланПорций.Ошибок</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Ошиб.</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>6</Width>
+	<ContextMenu name="ПланПорцийОшибокКонтекстноеМеню" id="223"/>
+	<ExtendedTooltip name="ПланПорцийОшибокРасширеннаяПодсказка" id="224"/>
+</InputField>
+<InputField name="ПланПорцийВремяУТ10Сек" id="225">
+	<DataPath>ПланПорций.ВремяУТ10Сек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>УТ10, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийВремяУТ10СекКонтекстноеМеню" id="226"/>
+	<ExtendedTooltip name="ПланПорцийВремяУТ10СекРасширеннаяПодсказка" id="227"/>
+</InputField>
+<InputField name="ПланПорцийВремяУТ11Сек" id="228">
+	<DataPath>ПланПорций.ВремяУТ11Сек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>УТ11, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийВремяУТ11СекКонтекстноеМеню" id="229"/>
+	<ExtendedTooltip name="ПланПорцийВремяУТ11СекРасширеннаяПодсказка" id="230"/>
+</InputField>
+<InputField name="ПланПорцийВремяЗаписиУТ11Сек" id="231">
+	<DataPath>ПланПорций.ВремяЗаписиУТ11Сек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Запись, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийВремяЗаписиУТ11СекКонтекстноеМеню" id="232"/>
+	<ExtendedTooltip name="ПланПорцийВремяЗаписиУТ11СекРасширеннаяПодсказка" id="233"/>
+</InputField>
+<InputField name="ПланПорцийРазмерФайлаМБ" id="234">
+	<DataPath>ПланПорций.РазмерФайлаМБ</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>XML, МБ</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ПланПорцийРазмерФайлаМБКонтекстноеМеню" id="235"/>
+	<ExtendedTooltip name="ПланПорцийРазмерФайлаМБРасширеннаяПодсказка" id="236"/>
+</InputField>
+<InputField name="ПланПорцийТекстОшибки" id="237">
+	<DataPath>ПланПорций.ТекстОшибки</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Сообщение об ошибке</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>26</Width>
+	<ContextMenu name="ПланПорцийТекстОшибкиКонтекстноеМеню" id="238"/>
+	<ExtendedTooltip name="ПланПорцийТекстОшибкиРасширеннаяПодсказка" id="239"/>
+</InputField>
+	</ChildItems>
+</Table>
+	</ChildItems>
+</Page>
+		<Page name="СтраницаСтатистика" id="334">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Статистика по типам объектов</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаСтатистикаРасширеннаяПодсказка" id="335"/>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапкаСтатистики" id="283">
+	<Group>AlwaysHorizontal</Group>
+	<Representation>None</Representation>
+	<ShowTitle>false</ShowTitle>
+	<ExtendedTooltip name="ГруппаШапкаСтатистикиРасширеннаяПодсказка" id="284"/>
+	<ChildItems>
+<CheckBoxField name="ГруппироватьПоТипуИПКО" id="274">
+	<DataPath>ГруппироватьПоТипуИПКО</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Детализировать по Правилу конвертации (ПКО)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Right</TitleLocation>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ГруппироватьПоТипуИПКОКонтекстноеМеню" id="275"/>
+	<ExtendedTooltip name="ГруппироватьПоТипуИПКОРасширеннаяПодсказка" id="276"/>
+	<Events>
+		<Event name="OnChange">ГруппироватьПоТипуИПКОПриИзменении</Event>
+	</Events>
+</CheckBoxField>
+<Button name="КнопкаОткрытьОтчет" id="277">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ОткрытьОтчетСтатистики</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть отчет (Excel / MXL)</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОткрытьОтчетРасширеннаяПодсказка" id="278"/>
+		</Button>
+<Button name="КнопкаСохранитьCSV" id="279">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.СохранитьСтатистикуCSV</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить CSV на сервер</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаСохранитьCSVРасширеннаяПодсказка" id="280"/>
+		</Button>
+<Button name="КнопкаОчиститьСтатистику" id="281">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ОчиститьСтатистику</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить статистику</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОчиститьСтатистикуРасширеннаяПодсказка" id="282"/>
+		</Button>
+	</ChildItems>
+</UsualGroup>
+		<LabelField name="СводкаСтатистики" id="336">
+	<DataPath>СводкаСтатистики</DataPath>
+	<TitleLocation>None</TitleLocation>
+	<ContextMenu name="СводкаСтатистикиКонтекстноеМеню" id="337"/>
+	<ExtendedTooltip name="СводкаСтатистикиРасширеннаяПодсказка" id="338"/>
+</LabelField>
+		<Table name="ТаблицаСтатистики" id="321">
+	<ReadOnly>true</ReadOnly>
+	<ChangeRowSet>false</ChangeRowSet>
+	<ChangeRowOrder>false</ChangeRowOrder>
+	<HeightInTableRows>18</HeightInTableRows>
+	<DataPath>ТаблицаСтатистики</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Профиль загрузки УТ 11.5 по типам объектов (сортировка по времени)</v8:content>
+		</v8:item>
+	</Title>
+	<TitleLocation>Top</TitleLocation>
+	<ContextMenu name="ТаблицаСтатистикиКонтекстноеМеню" id="322"/>
+	<AutoCommandBar name="ТаблицаСтатистикиКоманднаяПанель" id="323"><Autofill>false</Autofill></AutoCommandBar>
+	<ExtendedTooltip name="ТаблицаСтатистикиРасширеннаяПодсказка" id="324"/>
+	<SearchStringAddition name="ТаблицаСтатистикиСтрокаПоиска" id="325">
+		<AdditionSource><Item>ТаблицаСтатистики</Item><Type>SearchStringRepresentation</Type></AdditionSource>
+		<ContextMenu name="ТаблицаСтатистикиСтрокаПоискаКонтекстноеМеню" id="326"/>
+		<ExtendedTooltip name="ТаблицаСтатистикиСтрокаПоискаРасширеннаяПодсказка" id="327"/>
+	</SearchStringAddition>
+	<ViewStatusAddition name="ТаблицаСтатистикиСостояниеПросмотра" id="328">
+		<AdditionSource><Item>ТаблицаСтатистики</Item><Type>ViewStatusRepresentation</Type></AdditionSource>
+		<ContextMenu name="ТаблицаСтатистикиСостояниеПросмотраКонтекстноеМеню" id="329"/>
+		<ExtendedTooltip name="ТаблицаСтатистикиСостояниеПросмотраРасширеннаяПодсказка" id="330"/>
+	</ViewStatusAddition>
+	<SearchControlAddition name="ТаблицаСтатистикиУправлениеПоиском" id="331">
+		<AdditionSource><Item>ТаблицаСтатистики</Item><Type>SearchControl</Type></AdditionSource>
+		<ContextMenu name="ТаблицаСтатистикиУправлениеПоискомКонтекстноеМеню" id="332"/>
+		<ExtendedTooltip name="ТаблицаСтатистикиУправлениеПоискомРасширеннаяПодсказка" id="333"/>
+	</SearchControlAddition>
+	<ChildItems>
+<InputField name="ТаблицаСтатистикиТипОбъекта" id="285">
+	<DataPath>ТаблицаСтатистики.ТипОбъекта</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Тип объекта УТ 11.5</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>36</Width>
+	<ContextMenu name="ТаблицаСтатистикиТипОбъектаКонтекстноеМеню" id="286"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиТипОбъектаРасширеннаяПодсказка" id="287"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиИмяПКО" id="288">
+	<DataPath>ТаблицаСтатистики.ИмяПКО</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Правило конвертации (ПКО)</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>24</Width>
+	<ContextMenu name="ТаблицаСтатистикиИмяПКОКонтекстноеМеню" id="289"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиИмяПКОРасширеннаяПодсказка" id="290"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиВсего" id="291">
+	<DataPath>ТаблицаСтатистики.Всего</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Всего</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>9</Width>
+	<ContextMenu name="ТаблицаСтатистикиВсегоКонтекстноеМеню" id="292"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиВсегоРасширеннаяПодсказка" id="293"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиЗаписано" id="294">
+	<DataPath>ТаблицаСтатистики.Записано</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Записано</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>9</Width>
+	<ContextMenu name="ТаблицаСтатистикиЗаписаноКонтекстноеМеню" id="295"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиЗаписаноРасширеннаяПодсказка" id="296"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиПропущено" id="297">
+	<DataPath>ТаблицаСтатистики.Пропущено</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Пропущено</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>9</Width>
+	<ContextMenu name="ТаблицаСтатистикиПропущеноКонтекстноеМеню" id="298"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиПропущеноРасширеннаяПодсказка" id="299"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиОшибок" id="300">
+	<DataPath>ТаблицаСтатистики.Ошибок</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Ошибок</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>8</Width>
+	<ContextMenu name="ТаблицаСтатистикиОшибокКонтекстноеМеню" id="301"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиОшибокРасширеннаяПодсказка" id="302"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиВремяОбщееСек" id="303">
+	<DataPath>ТаблицаСтатистики.ВремяОбщееСек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Всего, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>10</Width>
+	<ContextMenu name="ТаблицаСтатистикиВремяОбщееСекКонтекстноеМеню" id="304"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиВремяОбщееСекРасширеннаяПодсказка" id="305"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиВремяОбработкиСек" id="306">
+	<DataPath>ТаблицаСтатистики.ВремяОбработкиСек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Обработка, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>11</Width>
+	<ContextMenu name="ТаблицаСтатистикиВремяОбработкиСекКонтекстноеМеню" id="307"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиВремяОбработкиСекРасширеннаяПодсказка" id="308"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиВремяЗаписиСек" id="309">
+	<DataPath>ТаблицаСтатистики.ВремяЗаписиСек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Запись БД, с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>11</Width>
+	<ContextMenu name="ТаблицаСтатистикиВремяЗаписиСекКонтекстноеМеню" id="310"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиВремяЗаписиСекРасширеннаяПодсказка" id="311"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиСреднееВремяМс" id="312">
+	<DataPath>ТаблицаСтатистики.СреднееВремяМс</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Средн., мс</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>10</Width>
+	<ContextMenu name="ТаблицаСтатистикиСреднееВремяМсКонтекстноеМеню" id="313"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиСреднееВремяМсРасширеннаяПодсказка" id="314"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиОбъектовВСек" id="315">
+	<DataPath>ТаблицаСтатистики.ОбъектовВСек</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Объект/с</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>10</Width>
+	<ContextMenu name="ТаблицаСтатистикиОбъектовВСекКонтекстноеМеню" id="316"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиОбъектовВСекРасширеннаяПодсказка" id="317"/>
+</InputField>
+<InputField name="ТаблицаСтатистикиДоляВремениПроц" id="318">
+	<DataPath>ТаблицаСтатистики.ДоляВремениПроц</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Доля, %</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Width>9</Width>
+	<ContextMenu name="ТаблицаСтатистикиДоляВремениПроцКонтекстноеМеню" id="319"/>
+	<ExtendedTooltip name="ТаблицаСтатистикиДоляВремениПроцРасширеннаяПодсказка" id="320"/>
+</InputField>
+	</ChildItems>
+</Table>
+	</ChildItems>
+</Page>
+		<Page name="СтраницаЖурнал" id="339">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Журнал выполнения</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаЖурналРасширеннаяПодсказка" id="340"/>
+	<ChildItems>
+		<Button name="КнопкаОчиститьЖурнал" id="341">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ОчиститьЖурнал</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить журнал</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОчиститьЖурналРасширеннаяПодсказка" id="342"/>
+		</Button>
+		<InputField name="ТекстЖурнала" id="343">
+	<DataPath>ТекстЖурнала</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Журнал событий перегрузки</v8:content>
+		</v8:item>
+	</Title>
+	<ReadOnly>true</ReadOnly>
+	<Height>22</Height>
+	<MultiLine>true</MultiLine>
+	<AutoMaxHeight>false</AutoMaxHeight>
+	<ContextMenu name="ТекстЖурналаКонтекстноеМеню" id="344"/>
+	<ExtendedTooltip name="ТекстЖурналаРасширеннаяПодсказка" id="345"/>
+</InputField>
+	</ChildItems>
+</Page>
+	</ChildItems>
+</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type><v8:Type>cfg:ExternalDataProcessorObject.ПерегрузкаИзУТ10ВУТ11</v8:Type></Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ТипБазыУТ10" id="2">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тип базы УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ВерсияПлатформыCOM" id="3">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Версия COM-коннектора</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="СерверУТ10" id="4">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сервер 1С УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ИмяБазыУТ10" id="5">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя базы УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="КаталогБазыУТ10" id="6">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Каталог базы УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="АутентификацияWindowsУТ10" id="7">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Аутентификация Windows</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ПользовательУТ10" id="8">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Пользователь УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ПарольУТ10" id="9">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Пароль УТ 10.3</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ПутьКФайлуПравил" id="10">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Путь к файлу правил XML</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="РабочийКаталог" id="11">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Рабочий каталог</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="РежимВыполнения" id="12">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Режим выполнения</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ИспользоватьТранзакции" id="13">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать транзакции</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="КоличествоОбъектовНаТранзакцию" id="14">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Количество объектов на транзакцию</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>6</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+		</Attribute>
+		<Attribute name="ЗагружатьДанныеВРежимеОбмена" id="15">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загружать данные в режиме обмена</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОптимизированнаяЗаписьОбъектов" id="16">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Оптимизированная запись объектов</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ЗаписыватьТолькоИзмененные" id="17">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записывать только измененные объекты</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ЗаписыватьРегистрыНаборамиЗаписей" id="18">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записывать регистры наборами записей</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОбъектыПоСсылкеБезПометкиУдаления" id="19">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Объекты по ссылке без пометки удаления</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОптимизированныйФорматОбмена" id="20">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Оптимизированный формат обмена</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ВыгружатьТолькоРазрешенные" id="21">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выгружать только разрешенные</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОтложитьПослеЗагрузкиДанных" id="22">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отложить ПослеЗагрузкиДанных</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="УдалятьВременныеXMLПослеЗагрузки" id="23">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалять временные XML после загрузки</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОстанавливатьсяПриОшибке" id="24">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Останавливаться при ошибке</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ГруппироватьСправочникиПоРазделам" id="25">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группировать справочники по разделам</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="РазделятьДокументыПоВидам" id="26">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Разделять документы по видам</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ДатаНачала" id="27">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дата начала</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type>
+		</Attribute>
+		<Attribute name="ДатаОкончания" id="28">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дата окончания</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type>
+		</Attribute>
+		<Attribute name="РежимРазбиенияДокументов" id="29">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Режим разбиения документов</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ИнфоОПравилах" id="30">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Информация о правилах</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="РезультатПроверкиПодключения" id="31">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Результат проверки подключения</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="СтатусВыполнения" id="32">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Статус выполнения</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="СводкаСтатистики" id="33">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сводка статистики</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ТекстЖурнала" id="34">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Текст журнала</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ГруппироватьПоТипуИПКО" id="35">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группировать по типу и ПКО</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="АдресХранилищаСтатистики" id="36">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Адрес хранилища статистики</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="АдресХранилищаСостоянияНакопления" id="37">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Адрес хранилища состояния накопления</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ВремяПостобработкиСек" id="38">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время постобработки (сек)</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+		</Attribute>
+		<Attribute name="ВыполняетсяПерегрузка" id="39">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выполняется перегрузка</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ОстановкаЗапрошена" id="40">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Остановка запрошена</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ДеревоПВД" id="41">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дерево ПВД</v8:content></v8:item></Title>
+			<Type><v8:Type>v8:ValueTree</v8:Type></Type>
+			<Columns>
+				<Column name="Включить" id="1">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включить</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="Имя" id="2">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="Наименование" id="3">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Наименование</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ЭтоГруппа" id="4">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Это группа</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="ОбъектВыборки" id="5">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Объект выборки</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="СпособОтбораДанных" id="6">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Способ отбора</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ПравилоКонвертации" id="7">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>ПКО</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ПутьГруппы" id="8">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Путь группы</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаПараметров" id="42">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Таблица параметров</v8:content></v8:item></Title>
+			<Type><v8:Type>v8:ValueTable</v8:Type></Type>
+			<Columns>
+				<Column name="Имя" id="1">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="Наименование" id="2">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Наименование</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ТипЗначения" id="3">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тип значения</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ПередаватьПриВыгрузке" id="4">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Передавать при выгрузке</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="ПравилоКонвертации" id="5">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>ПКО</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ЭтоСсылкаУТ10" id="6">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Это ссылка УТ 10</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="ИмяСправочникаУТ10" id="7">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя справочника УТ 10</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ЗначениеПримитив" id="8">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Значение</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type><v8:Type>xs:string</v8:Type><v8:Type>xs:dateTime</v8:Type><v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>4</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers>
+						<v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers>
+						<v8:DateQualifiers><v8:DateFractions>DateTime</v8:DateFractions></v8:DateQualifiers></Type>
+				</Column>
+				<Column name="ЗначениеУИД" id="9">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>УИД ссылки УТ 10</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ЗначениеПредставление" id="10">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Значение</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПланПорций" id="43">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>План порций</v8:content></v8:item></Title>
+			<Type><v8:Type>v8:ValueTable</v8:Type></Type>
+			<Columns>
+				<Column name="Включен" id="1">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включен</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="НомерШага" id="2">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Номер шага</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>6</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="Этап" id="3">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Этап</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="Описание" id="4">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Описание</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ИменаПВДСтрокой" id="5">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имена ПВД</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ДатаНачала" id="6">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дата начала</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type>
+				</Column>
+				<Column name="ДатаОкончания" id="7">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дата окончания</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></Type>
+				</Column>
+				<Column name="ИспользоватьОтборПоДате" id="8">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отбор по дате</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
+				<Column name="Статус" id="9">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Статус</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ВыгруженоУТ10" id="10">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выгружено УТ 10</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ЗагруженоУТ11" id="11">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загружено УТ 11</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ЗаписаноУТ11" id="12">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записано УТ 11</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="Ошибок" id="13">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Ошибок</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяУТ10Сек" id="14">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время УТ 10 (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяУТ11Сек" id="15">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время УТ 11 (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяЗаписиУТ11Сек" id="16">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время записи (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="РазмерФайлаМБ" id="17">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Размер XML (МБ)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>3</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ФайлОбмена" id="18">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Файл обмена</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ТекстОшибки" id="19">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Текст ошибки</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаСтатистики" id="44">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Таблица статистики</v8:content></v8:item></Title>
+			<Type><v8:Type>v8:ValueTable</v8:Type></Type>
+			<Columns>
+				<Column name="ТипОбъекта" id="1">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тип объекта</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="ИмяПКО" id="2">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>ПКО</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+				</Column>
+				<Column name="Всего" id="3">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Всего</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="Записано" id="4">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записано</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="Пропущено" id="5">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Пропущено</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="Ошибок" id="6">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Ошибок</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяОбщееСек" id="7">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время всего (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяОбработкиСек" id="8">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время обработки (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ВремяЗаписиСек" id="9">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Время записи БД (с)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="СреднееВремяМс" id="10">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Среднее (мс)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ОбъектовВСек" id="11">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Объект/с</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>12</v8:Digits><v8:FractionDigits>1</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+				<Column name="ДоляВремениПроц" id="12">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Доля (%)</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>6</v8:Digits><v8:FractionDigits>1</v8:FractionDigits><v8:AllowedSign>Any</v8:AllowedSign></v8:NumberQualifiers></Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПроверитьПодключениеКУТ10" id="1">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение к УТ 10.3</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностика COM-подключения к УТ 10.3, файла правил и рабочего каталога</v8:content></v8:item></ToolTip>
+			<Action>ПроверитьПодключениеКУТ10</Action>
+		</Command>
+		<Command name="ПрочитатьПравилаИзУТ10" id="2">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Прочитать правила из УТ 10.3</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить дерево ПВД и параметры из УТ 10.3 по COM</v8:content></v8:item></ToolTip>
+			<Action>ПрочитатьПравилаИзУТ10</Action>
+		</Command>
+		<Command name="СформироватьПлан" id="3">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сформировать план порций</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Построить план порционной перегрузки по выбранным ПВД и периоду</v8:content></v8:item></ToolTip>
+			<Action>СформироватьПлан</Action>
+		</Command>
+		<Command name="СохранитьНастройки" id="4">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить настройки</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить настройки подключения, отмеченные ПВД и параметры в рабочий каталог</v8:content></v8:item></ToolTip>
+			<Action>СохранитьНастройки</Action>
+		</Command>
+		<Command name="ЗагрузитьНастройки" id="5">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить настройки</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить сохраненные настройки из рабочего каталога</v8:content></v8:item></ToolTip>
+			<Action>ЗагрузитьНастройки</Action>
+		</Command>
+		<Command name="ПрименитьРекомендуемыеНастройки" id="6">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Рекомендуемые настройки ускорения</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выставить оптимальные параметры для быстрой миграции</v8:content></v8:item></ToolTip>
+			<Action>ПрименитьРекомендуемыеНастройки</Action>
+		</Command>
+		<Command name="ПВДОпределитьВсе" id="7">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить все</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить все правила выгрузки</v8:content></v8:item></ToolTip>
+			<Action>ПВДОпределитьВсе</Action>
+		</Command>
+		<Command name="ПВДСнятьВсе" id="8">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Снять все</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Снять отметки со всех правил выгрузки</v8:content></v8:item></ToolTip>
+			<Action>ПВДСнятьВсе</Action>
+		</Command>
+		<Command name="ПВДТолькоСправочники" id="9">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только справочники</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить только справочники и константы</v8:content></v8:item></ToolTip>
+			<Action>ПВДТолькоСправочники</Action>
+		</Command>
+		<Command name="ПВДТолькоДокументы" id="10">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только документы</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить только документы</v8:content></v8:item></ToolTip>
+			<Action>ПВДТолькоДокументы</Action>
+		</Command>
+		<Command name="ПВДТолькоОстатки" id="11">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только остатки</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить только ввод начальных остатков</v8:content></v8:item></ToolTip>
+			<Action>ПВДТолькоОстатки</Action>
+		</Command>
+		<Command name="ПВДРазвернутьВсе" id="12">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Развернуть</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Развернуть все группы дерева ПВД</v8:content></v8:item></ToolTip>
+			<Action>ПВДРазвернутьВсе</Action>
+		</Command>
+		<Command name="ПВДСвернутьВсе" id="13">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Свернуть</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Свернуть все группы дерева ПВД</v8:content></v8:item></ToolTip>
+			<Action>ПВДСвернутьВсе</Action>
+		</Command>
+		<Command name="ИзменитьЗначениеПараметра" id="14">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Изменить значение</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Изменить значение выбранного параметра</v8:content></v8:item></ToolTip>
+			<Action>ИзменитьЗначениеПараметра</Action>
+		</Command>
+		<Command name="ОчиститьЗначениеПараметра" id="15">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить значение</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить значение выбранного параметра</v8:content></v8:item></ToolTip>
+			<Action>ОчиститьЗначениеПараметра</Action>
+		</Command>
+		<Command name="ЗапуститьПерегрузку" id="16">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Запустить перегрузку</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Запустить выполнение включенных невыполненных шагов плана</v8:content></v8:item></ToolTip>
+			<Action>ЗапуститьПерегрузку</Action>
+		</Command>
+		<Command name="ОстановитьПерегрузку" id="17">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Остановить</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Остановить пошаговую перегрузку после завершения текущей порции</v8:content></v8:item></ToolTip>
+			<Action>ОстановитьПерегрузку</Action>
+		</Command>
+		<Command name="ВыполнитьТекущийШаг" id="18">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выполнить текущую строку</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выполнить только выделенную строку плана</v8:content></v8:item></ToolTip>
+			<Action>ВыполнитьТекущийШаг</Action>
+		</Command>
+		<Command name="СброситьОшибочныеШаги" id="19">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Повторить ошибочные</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сбросить статус ошибочных шагов для повторного запуска</v8:content></v8:item></ToolTip>
+			<Action>СброситьОшибочныеШаги</Action>
+		</Command>
+		<Command name="СброситьВсеСтатусыПлана" id="20">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сбросить статусы</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сбросить статусы всех шагов плана в Ожидает</v8:content></v8:item></ToolTip>
+			<Action>СброситьВсеСтатусыПлана</Action>
+		</Command>
+		<Command name="ВыполнитьФинальнуюПостобработкуКоманда" id="21">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Финальная постобработка</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выполнить отложенный обработчик ПослеЗагрузкиДанных</v8:content></v8:item></ToolTip>
+			<Action>ВыполнитьФинальнуюПостобработкуКоманда</Action>
+		</Command>
+		<Command name="ЗагрузитьЧекпоинт" id="22">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить чекпоинт</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить сохраненный прогресс плана и статистику с диска</v8:content></v8:item></ToolTip>
+			<Action>ЗагрузитьЧекпоинт</Action>
+		</Command>
+		<Command name="СохранитьЧекпоинт" id="23">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить чекпоинт</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить текущий прогресс плана и статистику на диск</v8:content></v8:item></ToolTip>
+			<Action>СохранитьЧекпоинт</Action>
+		</Command>
+		<Command name="ОткрытьОтчетСтатистики" id="24">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Открыть отчет (Excel / MXL)</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сформировать и показать табличный документ отчета по статистике</v8:content></v8:item></ToolTip>
+			<Action>ОткрытьОтчетСтатистики</Action>
+		</Command>
+		<Command name="СохранитьСтатистикуCSV" id="25">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить CSV на сервер</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить таблицу статистики в CSV-файл в рабочий каталог</v8:content></v8:item></ToolTip>
+			<Action>СохранитьСтатистикуCSV</Action>
+		</Command>
+		<Command name="ОчиститьСтатистику" id="26">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить статистику</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сбросить накопленную статистику по типам объектов</v8:content></v8:item></ToolTip>
+			<Action>ОчиститьСтатистику</Action>
+		</Command>
+		<Command name="ОчиститьЖурнал" id="27">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить журнал</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить журнал выполнения</v8:content></v8:item></ToolTip>
+			<Action>ОчиститьЖурнал</Action>
+		</Command>
+	</Commands>
+</Form>
