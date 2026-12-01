@@ -225,6 +225,9 @@
 	</Title>
 	<ContextMenu name="РабочийКаталогКонтекстноеМеню" id="35"/>
 	<ExtendedTooltip name="РабочийКаталогРасширеннаяПодсказка" id="36"/>
+	<Events>
+		<Event name="OnChange">РабочийКаталогПриИзменении</Event>
+	</Events>
 </InputField>
 	</ChildItems>
 </UsualGroup>
