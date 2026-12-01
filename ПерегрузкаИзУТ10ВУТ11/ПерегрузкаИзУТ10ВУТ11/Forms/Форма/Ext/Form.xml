@@ -691,6 +691,27 @@
 		<Event name="OnChange">ДеревоПВДВключитьПриИзменении</Event>
 	</Events>
 </CheckBoxField>
+<CheckBoxField name="ДеревоПВДДляПерехода" id="400">
+	<DataPath>ДеревоПВД.ДляПерехода</DataPath>
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Переход</v8:content>
+		</v8:item>
+	</Title>
+	<ToolTip>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Правило нужно для перехода УТ 10 → УТ 11 в целом (ручная отметка, не влияет на текущий запуск)</v8:content>
+		</v8:item>
+	</ToolTip>
+	<CheckBoxType>Auto</CheckBoxType>
+	<ContextMenu name="ДеревоПВДДляПереходаКонтекстноеМеню" id="401"/>
+	<ExtendedTooltip name="ДеревоПВДДляПереходаРасширеннаяПодсказка" id="402"/>
+	<Events>
+		<Event name="OnChange">ДеревоПВДДляПереходаПриИзменении</Event>
+	</Events>
+</CheckBoxField>
 <InputField name="ДеревоПВДНаименование" id="116">
 	<DataPath>ДеревоПВД.Наименование</DataPath>
 	<Title>
@@ -1798,6 +1819,10 @@
 					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включить</v8:content></v8:item></Title>
 					<Type><v8:Type>xs:boolean</v8:Type></Type>
 				</Column>
+				<Column name="ДляПерехода" id="13">
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Для перехода</v8:content></v8:item></Title>
+					<Type><v8:Type>xs:boolean</v8:Type></Type>
+				</Column>
 				<Column name="Имя" id="2">
 					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя</v8:content></v8:item></Title>
 					<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
@@ -2053,6 +2078,46 @@
 				</Column>
 			</Columns>
 		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДНаименование</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДИмя</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДОбъектВыборки</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДСпособОтбораДанных</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДПравилоКонвертации</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДОценкаКоличества</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДеревоПВДСтатусОценки</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДеревоПВД.ДляПерехода</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключениеКУТ10" id="1">
