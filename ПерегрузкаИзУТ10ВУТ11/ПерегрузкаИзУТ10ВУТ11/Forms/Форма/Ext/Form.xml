@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.6</v8:content>
+			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.7</v8:content>
 		</v8:item>
 	</Title>
 	<Width>125</Width>
@@ -1030,7 +1030,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Создать пользователей ИБ</v8:content>
+					<v8:content>Пользователи ИБ и группы доступа</v8:content>
 				</v8:item>
 			</Title>
 			<ExtendedTooltip name="КнопкаОбеспечитьПользователейИБРасширеннаяПодсказка" id="428"/>
@@ -2323,8 +2323,8 @@
 			<Action>ВыполнитьФинальнуюПостобработкуКоманда</Action>
 		</Command>
 		<Command name="ОбеспечитьПользователейИБКоманда" id="42">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Создать пользователей ИБ</v8:content></v8:item></Title>
-			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Создать недостающих пользователей ИБ и привязать к справочнику Пользователи (без повторной перегрузки)</v8:content></v8:item></ToolTip>
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Пользователи ИБ и группы доступа</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Создать пользователей ИБ, включить в группы доступа и обновить роли через БСП (без повторной перегрузки)</v8:content></v8:item></ToolTip>
 			<Action>ОбеспечитьПользователейИБКоманда</Action>
 		</Command>
 		<Command name="ЗагрузитьЧекпоинт" id="22">
