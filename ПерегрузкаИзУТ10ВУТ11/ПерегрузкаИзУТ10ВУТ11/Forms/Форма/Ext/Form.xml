@@ -1610,6 +1610,89 @@
 </Table>
 	</ChildItems>
 </Page>
+		<Page name="СтраницаИерархияПартнеров" id="410">
+		<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Иерархия партнёров</v8:content>
+		</v8:item>
+	</Title>
+	<ExtendedTooltip name="СтраницаИерархияПартнеровРасширеннаяПодсказка" id="411"/>
+	<ChildItems>
+		<LabelDecoration name="НадписьИерархияПартнеров" id="412">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отдельный постпроцесс после загрузки контрагентов/партнёров: по встроенной схеме строит головных партнёров (ИНН), канонических (ИНН+КПП) и подчиняет торговые точки. Имена точек не меняются.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="НадписьИерархияПартнеровКонтекстноеМеню" id="413"/>
+			<ExtendedTooltip name="НадписьИерархияПартнеровРасширеннаяПодсказка" id="414"/>
+		</LabelDecoration>
+		<InputField name="ПутьКСхемеИерархииПартнеров" id="415">
+			<DataPath>ПутьКСхемеИерархииПартнеров</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Файл схемы (пусто = встроенная)</v8:content>
+				</v8:item>
+			</Title>
+			<ChoiceButton>true</ChoiceButton>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="ПутьКСхемеИерархииПартнеровКонтекстноеМеню" id="416"/>
+			<ExtendedTooltip name="ПутьКСхемеИерархииПартнеровРасширеннаяПодсказка" id="417"/>
+			<Events>
+				<Event name="StartChoice">ПутьКСхемеИерархииПартнеровНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаКнопокИерархииПартнеров" id="418">
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКнопокИерархииПартнеровРасширеннаяПодсказка" id="419"/>
+			<ChildItems>
+				<Button name="КнопкаВыгрузитьСхемуИерархии" id="420">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ВыгрузитьСхемуИерархииПартнеров</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгрузить схему в рабочий каталог</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="КнопкаВыгрузитьСхемуИерархииРасширеннаяПодсказка" id="421"/>
+				</Button>
+				<Button name="КнопкаПрименитьСхемуИерархии" id="422">
+					<Type>UsualButton</Type>
+					<DefaultButton>false</DefaultButton>
+					<CommandName>Form.Command.ПрименитьСхемуИерархииПартнеров</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Применить схему иерархии</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="КнопкаПрименитьСхемуИерархииРасширеннаяПодсказка" id="423"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="РезультатИерархииПартнеров" id="424">
+			<DataPath>РезультатИерархииПартнеров</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<ReadOnly>true</ReadOnly>
+			<Height>18</Height>
+			<MultiLine>true</MultiLine>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<ContextMenu name="РезультатИерархииПартнеровКонтекстноеМеню" id="425"/>
+			<ExtendedTooltip name="РезультатИерархииПартнеровРасширеннаяПодсказка" id="426"/>
+		</InputField>
+	</ChildItems>
+</Page>
 		<Page name="СтраницаЖурнал" id="339">
 		<Title>
 		<v8:item>
@@ -2078,6 +2161,14 @@
 				</Column>
 			</Columns>
 		</Attribute>
+		<Attribute name="ПутьКСхемеИерархииПартнеров" id="50">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Путь к схеме иерархии партнёров</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="РезультатИерархииПартнеров" id="51">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Результат иерархии партнёров</v8:content></v8:item></Title>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
 		<ConditionalAppearance>
 			<dcsset:item>
 				<dcsset:selection>
@@ -2292,6 +2383,36 @@
 			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить журнал</v8:content></v8:item></Title>
 			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Очистить журнал выполнения</v8:content></v8:item></ToolTip>
 			<Action>ОчиститьЖурнал</Action>
+		</Command>
+		<Command name="ВыгрузитьСхемуИерархииПартнеров" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить схему иерархии партнёров</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить встроенную JSON-схему в рабочий каталог</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыгрузитьСхемуИерархииПартнеров</Action>
+		</Command>
+		<Command name="ПрименитьСхемуИерархииПартнеров" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить схему иерархии партнёров</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перестроить иерархию партнёров/контрагентов по схеме</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПрименитьСхемуИерархииПартнеров</Action>
 		</Command>
 	</Commands>
 </Form>

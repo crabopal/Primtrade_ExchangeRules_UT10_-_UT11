@@ -2988,6 +2988,7 @@
 			<Form>Форма</Form>
 			<Template>ПараметрыОбработчиков</Template>
 			<Template>ОбщиеПроцедурыФункции</Template>
+			<Template>СхемаИерархииПартнеров</Template>
 		</ChildObjects>
 	</ExternalDataProcessor>
 </MetaDataObject>
