@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Перегрузка данных из УТ 10.3 в УТ 11.5 (порционная, со статистикой)</v8:content>
+			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.0</v8:content>
 		</v8:item>
 	</Title>
 	<Width>125</Width>
