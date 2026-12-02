@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.4</v8:content>
+			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.5</v8:content>
 		</v8:item>
 	</Title>
 	<Width>125</Width>
@@ -1023,6 +1023,17 @@
 				</v8:item>
 			</Title>
 			<ExtendedTooltip name="КнопкаПостобработкаРасширеннаяПодсказка" id="251"/>
+		</Button>
+<Button name="КнопкаОбеспечитьПользователейИБ" id="427">
+			<Type>CommandBarButton</Type>
+			<CommandName>Form.Command.ОбеспечитьПользователейИБКоманда</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать пользователей ИБ</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="КнопкаОбеспечитьПользователейИБРасширеннаяПодсказка" id="428"/>
 		</Button>
 <Button name="КнопкаЗагрузитьЧекпоинт" id="252">
 			<Type>CommandBarButton</Type>
@@ -2310,6 +2321,11 @@
 			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Финальная постобработка</v8:content></v8:item></Title>
 			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выполнить отложенный обработчик ПослеЗагрузкиДанных</v8:content></v8:item></ToolTip>
 			<Action>ВыполнитьФинальнуюПостобработкуКоманда</Action>
+		</Command>
+		<Command name="ОбеспечитьПользователейИБКоманда" id="42">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Создать пользователей ИБ</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Создать недостающих пользователей ИБ и привязать к справочнику Пользователи (без повторной перегрузки)</v8:content></v8:item></ToolTip>
+			<Action>ОбеспечитьПользователейИБКоманда</Action>
 		</Command>
 		<Command name="ЗагрузитьЧекпоинт" id="22">
 			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить чекпоинт</v8:content></v8:item></Title>
