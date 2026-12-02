@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.3</v8:content>
+			<v8:content>Перегрузка из УТ 10.3 в УТ 11 (порции и статистика), v1.1.4</v8:content>
 		</v8:item>
 	</Title>
 	<Width>125</Width>
@@ -601,27 +601,16 @@
 			</Title>
 			<ExtendedTooltip name="ПВДСнятьВсеРасширеннаяПодсказка" id="134"/>
 		</Button>
-<Button name="ПВДТолькоСправочники" id="135">
+<Button name="ПВДОтметитьПоПереходу" id="403">
 			<Type>CommandBarButton</Type>
-			<CommandName>Form.Command.ПВДТолькоСправочники</CommandName>
+			<CommandName>Form.Command.ПВДОтметитьПоПереходу</CommandName>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Только справочники</v8:content>
+					<v8:content>Отметить по Переход</v8:content>
 				</v8:item>
 			</Title>
-			<ExtendedTooltip name="ПВДТолькоСправочникиРасширеннаяПодсказка" id="136"/>
-		</Button>
-<Button name="ПВДТолькоОстатки" id="139">
-			<Type>CommandBarButton</Type>
-			<CommandName>Form.Command.ПВДТолькоОстатки</CommandName>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Только остатки</v8:content>
-				</v8:item>
-			</Title>
-			<ExtendedTooltip name="ПВДТолькоОстаткиРасширеннаяПодсказка" id="140"/>
+			<ExtendedTooltip name="ПВДОтметитьПоПереходуРасширеннаяПодсказка" id="404"/>
 		</Button>
 <Button name="ПВДОценитьОбъем" id="374">
 			<Type>CommandBarButton</Type>
@@ -633,28 +622,6 @@
 				</v8:item>
 			</Title>
 			<ExtendedTooltip name="ПВДОценитьОбъемРасширеннаяПодсказка" id="375"/>
-		</Button>
-<Button name="ПВДРазвернутьВсе" id="141">
-			<Type>CommandBarButton</Type>
-			<CommandName>Form.Command.ПВДРазвернутьВсе</CommandName>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Развернуть</v8:content>
-				</v8:item>
-			</Title>
-			<ExtendedTooltip name="ПВДРазвернутьВсеРасширеннаяПодсказка" id="142"/>
-		</Button>
-<Button name="ПВДСвернутьВсе" id="143">
-			<Type>CommandBarButton</Type>
-			<CommandName>Form.Command.ПВДСвернутьВсе</CommandName>
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Свернуть</v8:content>
-				</v8:item>
-			</Title>
-			<ExtendedTooltip name="ПВДСвернутьВсеРасширеннаяПодсказка" id="144"/>
 		</Button>
 		</ChildItems>
 	</AutoCommandBar>
@@ -680,10 +647,15 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Вкл</v8:content>
+			<v8:content>Выгрузить</v8:content>
 		</v8:item>
 	</Title>
-	<TitleLocation>None</TitleLocation>
+	<ToolTip>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Отметить правило для текущего запуска выгрузки</v8:content>
+		</v8:item>
+	</ToolTip>
 	<CheckBoxType>Auto</CheckBoxType>
 	<ContextMenu name="ДеревоПВДВключитьКонтекстноеМеню" id="114"/>
 	<ExtendedTooltip name="ДеревоПВДВключитьРасширеннаяПодсказка" id="115"/>
@@ -1899,7 +1871,7 @@
 			<Type><v8:Type>v8:ValueTree</v8:Type></Type>
 			<Columns>
 				<Column name="Включить" id="1">
-					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включить</v8:content></v8:item></Title>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выгрузить</v8:content></v8:item></Title>
 					<Type><v8:Type>xs:boolean</v8:Type></Type>
 				</Column>
 				<Column name="ДляПерехода" id="13">
@@ -2294,25 +2266,10 @@
 			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Снять отметки со всех правил выгрузки</v8:content></v8:item></ToolTip>
 			<Action>ПВДСнятьВсе</Action>
 		</Command>
-		<Command name="ПВДТолькоСправочники" id="9">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только справочники</v8:content></v8:item></Title>
-			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить только справочники и константы</v8:content></v8:item></ToolTip>
-			<Action>ПВДТолькоСправочники</Action>
-		</Command>
-		<Command name="ПВДТолькоОстатки" id="11">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только остатки</v8:content></v8:item></Title>
-			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить только ввод начальных остатков</v8:content></v8:item></ToolTip>
-			<Action>ПВДТолькоОстатки</Action>
-		</Command>
-		<Command name="ПВДРазвернутьВсе" id="12">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Развернуть</v8:content></v8:item></Title>
-			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Развернуть все группы дерева ПВД</v8:content></v8:item></ToolTip>
-			<Action>ПВДРазвернутьВсе</Action>
-		</Command>
-		<Command name="ПВДСвернутьВсе" id="13">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Свернуть</v8:content></v8:item></Title>
-			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Свернуть все группы дерева ПВД</v8:content></v8:item></ToolTip>
-			<Action>ПВДСвернутьВсе</Action>
+		<Command name="ПВДОтметитьПоПереходу" id="9">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить по Переход</v8:content></v8:item></Title>
+			<ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Отметить к выгрузке правила, у которых стоит галочка Переход</v8:content></v8:item></ToolTip>
+			<Action>ПВДОтметитьПоПереходу</Action>
 		</Command>
 		<Command name="ИзменитьЗначениеПараметра" id="14">
 			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Изменить значение</v8:content></v8:item></Title>
